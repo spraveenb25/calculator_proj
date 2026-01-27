@@ -17,10 +17,10 @@
 
 .buttons-container{
     display: flex;
-    gap: 10px;
 }
 
-.number-buttons-container{
+.number-buttons-container,
+.action-buttons-container{
     justify-content: center;
     display: flex;
     flex-wrap: wrap;
@@ -28,8 +28,10 @@
     margin: 10px
 }
 
-.number-button,
-.action-button{
+.button,
+.buttonDel,
+.buttonC,
+.operator-button{
     font-size: x-large;
     display: flex;
     align-items: center;
@@ -38,10 +40,6 @@
     height: 50px;
     border-radius: 25%;
     border: 1px solid black;
-}
-
-.action-button{
-    margin: 10px
 }
 
 .display-container{

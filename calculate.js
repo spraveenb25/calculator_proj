@@ -20,8 +20,8 @@ function evaluation(e){
         }})
     if(splittedStringArr.includes(ourOperator)){
         console.log(splittedStringArr.indexOf(ourOperator)); 
-        firstNumberArr = splittedStringArr.slice(0,splittedStringArr.indexOf(ourOperator));
-        secondNumberArr = splittedStringArr.slice(splittedStringArr.indexOf(ourOperator)+1,splittedStringArr.indexOf("="));
+        firstNumberArr = splittedStringArr.slice(0,splittedStringArr.indexOf(ourOperator,1));
+        secondNumberArr = splittedStringArr.slice(splittedStringArr.indexOf(ourOperator,1)+1,splittedStringArr.indexOf("="));
         if (firstNumberArr.includes('.')||secondNumberArr.includes(".")){
             firstNumber = parseFloat(firstNumberArr.join(""));
             secondNumber = parseFloat(secondNumberArr.join(""));

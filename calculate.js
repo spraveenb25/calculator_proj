@@ -1,17 +1,29 @@
 let inputArray = [];
+let newInputArray = [];
 const display = document.querySelector(".display");
 const deleteButton = document.querySelector(".buttonDel");
 const clearButton = document.querySelector(".buttonC");
 let displayvalue = display.value;
 const buttons = Array.from(document.querySelectorAll(".button"));
 buttons.forEach((button) => {
-    button.addEventListener('click',equationInput)});
+    button.addEventListener('click',(e)=>{
+        equationInput(e);
+        // equationCheck(e);
+
+    })});
 
 const evaluate = document.querySelector(".buttonEnt");
-evaluate.addEventListener("click",evaluation);
+evaluate.addEventListener("click",(e)=>{
+if(!(setOperands.has(newInputArray[newInputArray.length-2]) && setOperands.has(newInputArray[newInputArray.length-1])) ){
+evaluation()
+}
+});
 operands = ["+","-","*","/"];
+allOperands = ["+","-","*","/","="];
+let setOperands = new Set(allOperands);
 
-function evaluation(e){
+function evaluation(){ 
+    let ourOperator = "";
     splittedStringArr = fullEquation.split("");
     console.log(splittedStringArr)
     operands.forEach ((ope)=>{ 
@@ -31,7 +43,12 @@ function evaluation(e){
             secondNumber = parseInt(secondNumberArr.join(""));
         }
         display.textContent = operate(firstNumber,ourOperator,secondNumber)
-    }}
+    }
+    else if(splittedStringArr[splittedStringArr.length-1]=="="){
+        splittedStringArr.pop();
+        display.textContent = splittedStringArr.join("");
+    }
+}
 
 function operate (a, operator, b){
     switch (operator){
@@ -47,7 +64,6 @@ function operate (a, operator, b){
 } 
 
 function equationInput(e){
-    let setOperands = new Set(operands);
     let clickedButton = e.target.textContent;
     if(inputArray[inputArray.length-1]=="="){
         inputArray = [];
@@ -55,9 +71,13 @@ function equationInput(e){
     }
     inputArray.push(clickedButton);
     if(setOperands.has(inputArray[inputArray.length-2]) && setOperands.has(inputArray[inputArray.length-1]) ){
-        display.textContent = display.textContent;
+        // display.textContent = display.textContent;
+        newInputArray = inputArray;
         inputArray.pop();
     }
+    // if(clickedButton == "+"|| clickedButton== "*"||clickedButton=="/"||clickedButton == "-"){
+    //     console.log(`clicked button is ${clickedButton}`)
+    // }
     else{
         display.textContent += clickedButton;
     }
@@ -68,10 +88,15 @@ function equationInput(e){
     // });
     clearButton.addEventListener("click",(e)=>{
         display.textContent = null;
-        inputArray = [];
-        splittedStringArr = [];
+        inputArray = [0];
+        splittedStringArr = [0];
     })
     display.textContent = inputArray.join(""); 
     fullEquation = display.textContent;
     console.log(fullEquation)
+}
+
+
+function equationCheck(e){
+
 }
